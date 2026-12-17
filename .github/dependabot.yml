@@ -1,0 +1,12 @@
+# Keep the Books template override in new repositories and on template updates.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    exclude-paths:
+      - ".github/workflows/paper-proof.yml"
+      - ".github/workflows/paper-publish.yml"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+    target-branch: main

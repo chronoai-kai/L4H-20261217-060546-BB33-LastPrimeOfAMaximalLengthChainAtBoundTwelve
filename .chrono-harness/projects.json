@@ -1,0 +1,234 @@
+{
+  "schema_version": 2,
+  "status": "active",
+  "owners": [
+    "host",
+    "publication",
+    "verification",
+    "maintenance",
+    "book-tools",
+    "tbook",
+    "mathesis-paper-policy",
+    "paper-policy-tests"
+  ],
+  "projects": [
+    {
+      "id": "book-tools",
+      "kind": "production",
+      "language": "python",
+      "root": "tools/tbook",
+      "test_project": "tbook",
+      "actions": {
+        "validate": {
+          "operation": "check.book-library",
+          "tool": "bash",
+          "argv": [
+            "tbook",
+            "check"
+          ]
+        },
+        "prepare_filemap_proofs": {
+          "operation": "prepare.filemap-proofs",
+          "tool": "sh",
+          "argv": [
+            "-ec",
+            "mkdir -p .chrono-harness/state/filemap-proofs"
+          ]
+        },
+        "verify_filemap_inventory": {
+          "operation": "verify.filemap-inventory",
+          "tool": "verus",
+          "argv": [
+            "--crate-type=lib",
+            "--no-cheating",
+            "--no-external-by-default",
+            "--num-threads",
+            "2",
+            "--output-json",
+            "--compile",
+            "--emit=link=.chrono-harness/state/filemap-proofs/verify.filemap-inventory.rlib,dep-info=.chrono-harness/state/filemap-proofs/verify.filemap-inventory.rlib.d",
+            ".chrono-harness/verification/filemap_inventory.rs",
+            "-o",
+            ".chrono-harness/state/filemap-proofs/verify.filemap-inventory.rlib",
+            "-Zchecksum-hash-algorithm=sha256"
+          ],
+          "output_contract": {
+            "version": "0.2026.11.29.f823b28",
+            "commit": "f823b28ad5034dfc7cd88674241558cf543682e0"
+          }
+        },
+        "publication_prepare": {
+          "operation": "prepare.publication-proof",
+          "tool": "sh",
+          "argv": [
+            "-c",
+            "mkdir -p .chrono-harness/state/template-proof/"
+          ]
+        },
+        "publication_verify": {
+          "operation": "verify.publication-source",
+          "tool": "verus",
+          "argv": [
+            "--crate-type=lib",
+            "--no-cheating",
+            "--no-external-by-default",
+            "--num-threads",
+            "2",
+            "--output-json",
+            "--compile",
+            "--emit=link=.chrono-harness/state/template-proof/verify.publication-source.rlib,dep-info=.chrono-harness/state/template-proof/verify.publication-source.rlib.d",
+            ".chrono-harness/verification/publication_boundary.rs",
+            "-o",
+            ".chrono-harness/state/template-proof/verify.publication-source.rlib",
+            "-Zchecksum-hash-algorithm=sha256"
+          ],
+          "output_contract": {
+            "version": "0.2026.11.29.f823b28",
+            "commit": "f823b28ad5034dfc7cd88674241558cf543682e0"
+          }
+        }
+      }
+    },
+    {
+      "id": "tbook",
+      "kind": "test",
+      "language": "python",
+      "root": "tools/tests",
+      "tests_for": "book-tools",
+      "test_groups": {
+        "tbook": "execute",
+        "template-manifest": "manifest",
+        "filemap-inventory": "exercise_filemap_inventory",
+        "harness-projections": "publication_check"
+      },
+      "actions": {
+        "execute": {
+          "operation": "test.tbook",
+          "tool": "book-check",
+          "argv": [
+            "--base",
+            "{base}",
+            "--head",
+            "{candidate}",
+            "--book-action",
+            "test"
+          ]
+        },
+        "manifest": {
+          "operation": "inspect.installed-templates",
+          "tool": "book-check",
+          "argv": [
+            "--base",
+            "{base}",
+            "--head",
+            "{candidate}",
+            "--book-action",
+            "inspect"
+          ]
+        },
+        "exercise_filemap_inventory": {
+          "operation": "exercise.filemap-inventory",
+          "tool": "sh",
+          "argv": [
+            ".chrono-harness/verification/proof-runtime.sh",
+            "filemap-inventory",
+            "-ec",
+            "verus --no-cheating --no-external-by-default --compile --edition=2021 -o .chrono-harness/state/filemap-proofs/filemap-inventory .chrono-harness/verification/filemap_inventory.rs && .chrono-harness/state/filemap-proofs/filemap-inventory"
+          ]
+        },
+        "publication_check": {
+          "operation": "verify.publication-projection",
+          "tool": "sh",
+          "argv": [
+            ".chrono-harness/verification/proof-runtime.sh",
+            "harness-projections",
+            "-ec",
+            "stage=$(mktemp -d \".chrono-harness/state/template-proof/publication.XXXXXXXX\")\ntrap 'rm -rf -- \"$stage\"' EXIT\ntrap 'exit 1' HUP INT TERM\nverus --no-cheating --no-external-by-default --compile --edition=2021 -o \"$stage/check\" .chrono-harness/verification/publication_boundary.rs\n\"$stage/check\""
+          ]
+        }
+      }
+    }
+  ],
+  "scripts": [
+    {
+      "id": "mathesis-paper-policy",
+      "language": "rust",
+      "path": "docs/layer-mathesis/native/src/lib.rs",
+      "test_script": "paper-policy-tests",
+      "actions": {
+        "prepare_runtime": {
+          "operation": "prepare.paper-policy-runtime",
+          "tool": "sh",
+          "argv": [
+            ".chrono-harness/verification/proof-runtime.sh",
+            "harness-projections",
+            "-c",
+            ":"
+          ]
+        },
+        "verify": {
+          "operation": "verify.paper-policy",
+          "tool": "verus",
+          "argv": [
+            "--crate-type=lib",
+            "--no-cheating",
+            "--no-external-by-default",
+            "--num-threads",
+            "2",
+            "--output-json",
+            "--compile",
+            "--emit=link={operation_state}/verify.paper-policy.rlib,dep-info={operation_state}/verify.paper-policy.rlib.d",
+            "docs/layer-mathesis/native/src/lib.rs",
+            "-o",
+            "{operation_state}/verify.paper-policy.rlib",
+            "-Zchecksum-hash-algorithm=sha256"
+          ],
+          "output_contract": {
+            "version": "0.2026.11.29.f823b28",
+            "commit": "f823b28ad5034dfc7cd88674241558cf543682e0"
+          }
+        }
+      }
+    },
+    {
+      "id": "paper-policy-tests",
+      "language": "rust",
+      "path": "docs/layer-mathesis/native/tests/paper_policy.rs",
+      "tests_for": "mathesis-paper-policy",
+      "actions": {
+        "execute": {
+          "operation": "verify.paper-policy-expectations",
+          "tool": "verus",
+          "argv": [
+            "--crate-type=lib",
+            "--no-cheating",
+            "--no-external-by-default",
+            "--num-threads",
+            "2",
+            "--output-json",
+            "--compile",
+            "--emit=link={operation_state}/verify.paper-policy-expectations.rlib,dep-info={operation_state}/verify.paper-policy-expectations.rlib.d",
+            "docs/layer-mathesis/native/tests/paper_policy.rs",
+            "-o",
+            "{operation_state}/verify.paper-policy-expectations.rlib",
+            "-Zchecksum-hash-algorithm=sha256"
+          ],
+          "output_contract": {
+            "version": "0.2026.11.29.f823b28",
+            "commit": "f823b28ad5034dfc7cd88674241558cf543682e0"
+          }
+        },
+        "workflow_guards": {
+          "operation": "verify.paper-workflow-guards",
+          "tool": "sh",
+          "argv": [
+            ".chrono-harness/verification/proof-runtime.sh",
+            "harness-projections",
+            "-ec",
+            "stage=$(mktemp -d)\ntrap 'rm -rf -- \"$stage\"' EXIT\n\"${TBOOK_PYTHON:-.venv/bin/python}\" -m venv \"$stage\"\n\"$stage/bin/python\" -m pip --isolated install --disable-pip-version-check --only-binary=:all: --require-hashes -r lean/engineering/workflow-requirements.txt\n\"$stage/bin/python\" -B lean/engineering/paper_workflows.py"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+# Site configuration, maintained by this repository.
+
+[site]
+# GitHub owner/name. When empty, CI uses GITHUB_REPOSITORY and local builds use the Git remote.
+repo = ""
+# Pages base URL for absolute links in PDF and EPUB. An empty value is inferred from repo.
+base_url = ""
+# Each book can enable a subset of the site languages.
+languages = ["en", "zh"]
+default_language = "en"
+# Offer the Nyx assistant on the home page, book landing pages and HTML chapters.
+nyx_assistant = true
+# Publish book and slide PDFs as Release assets and link to them from Pages.
+# pdf_release_only = true
+# Publish EPUB files as Release assets and link to them from Pages.
+# epub_release_only = true
+# Render films on Pages and distribute full MP4 files with the book Release.
+# film_release_only = true
+
+[site.title]
+en = "lean4human Proof Workspace"
+zh = "lean4human 证明工作区"
+
+[site.tagline]
+en = "Prove or disprove one fixed proposition in Lean"
+zh = "用 Lean 证明或否证一个固定命题"
+
+[trureturing]
+# Repository of frozen declarations cited by Lean-verified book results.
+repo = "the-omega-institute/trureturing"
+# Branch followed by ./tbook pin. The lockfile records the exact commit.
+branch = "dev"
+
+[books]
+# Home page order. Remaining books are sorted by directory name.
+order = []
+# Keep the upstream reference sources, hidden by directory name from checks, pinning, builds and releases.
+hide = ["example-*"]
+
+[figures]
+# Report labels under 10 px in a 358 px text column as a "warning" (default) or an "error".
+# phone_labels = "warning"
+
+[template]
+defer_draft_pr_checks = true
+
+[template.workflows]
+pages = "the-omega-institute/lean4human-prover-template"
+ci_schedule = "the-omega-institute/lean4human-prover-template"
+lean_verify = "the-omega-institute/lean4human-prover-template"
+release_preview = "the-omega-institute/lean4human-prover-template"
+template_sync = "the-omega-institute/lean4human-prover-template"
+trureturing_bump = "the-omega-institute/lean4human-prover-template"

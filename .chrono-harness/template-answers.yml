@@ -1,0 +1,51 @@
+_commit: v0.1.73
+_src_path: gh:chrono-harness/chrono-harness-copier
+dependabot_auto_merge: true
+dependabot_updates:
+  - package-ecosystem: github-actions
+    directory: /
+    exclude-paths:
+      - ".github/workflows/paper-proof.yml"
+      - ".github/workflows/paper-publish.yml"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+dev_branch: "main"
+features:
+- cache
+- ci
+- diagnostics
+- distribution
+- harness
+- host-bootstrap
+- host-release
+- inputs
+- instructions
+- judge-ci
+- judge-cost
+- judge-filemap
+- judge-mixed
+- judge-projects
+- registration
+- judge-routes
+- judge-workflow
+- pr
+- test-git
+- worktree
+- verus
+generate_check: false
+github_templates: true
+language: en
+local_check_retention: false
+manage_roadmap: true
+native_check_keep_seconds: 0
+portable_guides: false
+project_guide: ''
+publisher_workflow: Release
+release_plan: {}
+repository: "the-omega-institute/lean4human-prover-template"
+required_check: Check
+roadmap_actions_lock: false
+strict_host_adapters: {}
+tool_install_channels: stable
+tool_versions: {}

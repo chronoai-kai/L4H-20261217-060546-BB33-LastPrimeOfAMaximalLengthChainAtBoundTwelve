@@ -1,0 +1,63 @@
+{
+  "owner": "the-omega-institute/lean4human-prover-template",
+  "issue": 4,
+  "files": [
+    {
+      "path": ".github/workflows/paper-proof.yml",
+      "operation": "Paper target contribution",
+      "location": "Contributor fork on branch push or dispatch; protected topic default branch for PR verification",
+      "consumer": "Proof contributors and the Lean4Human portal",
+      "inputs": [
+        "One admitted target, source and environment at the protected base revision",
+        "PR contributor, head revision, solution and permitted Lean helpers",
+        "The solution's optional official trureturing ref, resolved to a full commit for this proof",
+        "Mathesis proof harness pinned by lean/targets.json",
+        "Protected registry opt-in for updating an existing solution",
+        "Successful fork proof precheck for an external proof PR at its current base and head"
+      ],
+      "outputs": [
+        "Fork proof precheck job with the topic base commit and disabled or resolved trureturing selection",
+        "plan.json",
+        "proof-output/receipt.json",
+        "proof-output/kernel.log"
+      ],
+      "cost": "One fork precheck for a pushed solution, one admission lookup per eligible PR event and one formal topic verification for an admitted revision. Wall time varies with the environment."
+    },
+    {
+      "path": "lean/engineering/proof-gate.json",
+      "location": "Paper main",
+      "operation": "Identify the topic proof workflow and its evidence",
+      "consumer": "Repository maintainer",
+      "inputs": [
+        "Registered proof workflow"
+      ],
+      "outputs": [
+        "Workflow path and syntax check"
+      ],
+      "cost": "unmeasured"
+    },
+    {
+      "path": "PROJECT.md",
+      "location": "Paper main",
+      "operation": "Document topic initialization, proof submission and native branch protection",
+      "consumer": "Repository maintainer",
+      "inputs": [
+        "Mathesis target admission and standard proof workflow",
+        "Lean4Human portal receipt verification, maintainer identity and required App status"
+      ],
+      "outputs": [
+        "Maintainer setup and migration instructions"
+      ],
+      "cost": "unmeasured"
+    }
+  ],
+  "validation": {
+    "cwd": "Root of the generated topic repository or template",
+    "program": "actionlint",
+    "args": [
+      ".github/workflows/paper-proof.yml",
+      ".github/workflows/paper-publish.yml"
+    ],
+    "exit": "0 on valid workflow, nonzero on diagnostics"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "trureturing-books.template-manifest.v1",
+  "template": "lean4human",
+  "version": "1.0.0",
+  "files": {
+    ".github/problem-input.cjs": {
+      "sha256": "339f15451c3ef256a33ce1332c067b6dd4b5eeaff65d2865dd6d219c85c41bc6",
+      "mode": "100644"
+    },
+    ".github/problem-input.json": {
+      "sha256": "df7c5d9931bdb17b68f7cb36588bc1b601b843eb2b1ffc5aa8480015840cdda5",
+      "mode": "100644"
+    },
+    ".github/problem-input.test.cjs": {
+      "sha256": "836e63eec80c92a1010607277521f5e70393c0b2ed6d0b742734f94ddeaa203b",
+      "mode": "100644"
+    },
+    ".github/workflows/layer-lean4human-contract.yml": {
+      "sha256": "2ebb7550c48527597e72c2108a6407d9d9d414f631eac69f05f25881c5b8da35",
+      "mode": "100644"
+    },
+    ".github/workflows/layer-lean4human-problem-input.yml": {
+      "sha256": "c8fee784480f15c4eb2e136cb2c15eda41c3995aa0fa4197227f7c5d3d41085f",
+      "mode": "100644"
+    }
+  }
+}

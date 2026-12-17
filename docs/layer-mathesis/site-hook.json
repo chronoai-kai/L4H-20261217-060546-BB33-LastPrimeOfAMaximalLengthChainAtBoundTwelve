@@ -1,0 +1,5 @@
+[
+  "bash",
+  "-c",
+  "if [ -f docs/layer-mathesis/mathesis ]; then exec bash docs/layer-mathesis/mathesis site; else printf '%s\\n' 'Mathesis post-build skipped: layer launcher is absent from repository being built'; fi"
+]

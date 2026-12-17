@@ -1,0 +1,131 @@
+name: Mathesis paper consistency
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]  # tbook: draft PRs
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  harness-assets:
+    name: Runnable paper harness assets
+    if: ${{ !(true && github.event.pull_request.draft) && github.repository_id == '1455220077' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CARGO_BUILD_JOBS: '1'
+      CARGO_TARGET_DIR: ${{ github.workspace }}/.cache/mathesis-harness-tests
+    steps:
+      - uses: actions/checkout@v7.0.1
+      # Same pin as harness/harness.lock.json; replay the core's actual exports.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: the-omega-institute/mathesis
+          ref: 7f5206515b35c1a57609f388aa4e51fbe54191d6
+          path: .cache/paper-harness-checker
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@1961bfc0c4a8bf07e0a0c98e1e2459c642ea70a0
+        with:
+          toolchain: 1.95.0
+      - name: Build the existing pinned native harness without Lean
+        run: |
+          cargo build --locked --release --jobs 1 \
+            --manifest-path .cache/paper-harness-checker/sdk/proof-harness/Cargo.toml
+      - name: Replay installation, both profiles, exact planning and target tampering
+        env:
+          MATHESIS_TEST_PAPER_HARNESS: ${{ github.workspace }}/.cache/mathesis-harness-tests/release/mathesis-proof-harness
+          MATHESIS_TEST_PAPER_HARNESS_SOURCE: ${{ github.workspace }}/.cache/paper-harness-checker
+        run: |
+          cargo test --locked --jobs 1 --manifest-path docs/layer-mathesis/native/Cargo.toml \
+            --test harness_assets -- --nocapture
+      - name: Replay real composed engineering first use with the existing native authorities
+        env:
+          MATHESIS_TEST_PAPER_HARNESS: ${{ github.workspace }}/.cache/mathesis-harness-tests/release/mathesis-proof-harness
+          MATHESIS_TEST_PAPER_HARNESS_SOURCE: ${{ github.workspace }}/.cache/paper-harness-checker
+          MATHESIS_TEST_MISE: ${{ runner.temp }}/mathesis-engineering-mise/mise/bin/mise
+          MATHESIS_TEST_HARNESS_EVIDENCE: ${{ runner.temp }}/mathesis-engineering-evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          mise_root="$RUNNER_TEMP/mathesis-engineering-mise"
+          install -d -m 700 "$mise_root" "$MATHESIS_TEST_HARNESS_EVIDENCE"
+          # Official precompiled v2026.12.0 archive. Digest verified against the
+          # release's SHASUMS256.txt; no activation or global Mise configuration.
+          curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 --max-time 180 \
+            https://github.com/jdx/mise/releases/download/v2026.12.0/mise-v2026.12.0-linux-x64.tar.gz \
+            -o "$mise_root/mise.tar.gz"
+          printf '%s  %s\n' 2801676c78603a8ee8aa0850d3ae914767c2e51ef62acdc36046281a337c9d75 \
+            "$mise_root/mise.tar.gz" | sha256sum --check --strict
+          tar -xzf "$mise_root/mise.tar.gz" -C "$mise_root" mise/bin/mise
+          cargo test --locked --jobs 1 --manifest-path docs/layer-mathesis/native/Cargo.toml \
+            --test harness_assets real_engineering_first_use_reports_inner_layout_success \
+            -- --exact --ignored --nocapture \
+            2>&1 | tee "$MATHESIS_TEST_HARNESS_EVIDENCE/native-engineering.log"
+          # The fixture writes this only after checking outer AND framed inner
+          # success and both stream lengths/bodies. Zero selected tests must fail.
+          test -s "$MATHESIS_TEST_HARNESS_EVIDENCE/real-engineering-first-use/receipt.json"
+          jq -e '.status == "passed" and .research_ready == false and
+            (.frames | length == 2) and
+            all(.frames[]; .process_exit_code == 0 and .header.exit_code == 0)' \
+            "$MATHESIS_TEST_HARNESS_EVIDENCE/real-engineering-first-use/receipt.json"
+      - name: Preserve original non-credit engineering first-use evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: template-engineering-first-use-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mathesis-engineering-evidence/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+      - name: Clean disposable engineering acceptance files
+        if: always()
+        shell: bash
+        run: rm -rf "$RUNNER_TEMP/mathesis-engineering-mise" "$RUNNER_TEMP/mathesis-engineering-evidence"
+  check:
+    name: ${{ github.event.pull_request.draft && 'Deferred ' || '' }}check  # tbook: implicit job name
+    if: ${{ !(true && github.event.pull_request.draft) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/.cache/mathesis-native-target
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        if: github.repository_id == '1455220077' || hashFiles('paper.json') != ''
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@1.91.1
+        with:
+          components: ${{ github.repository_id == '1455220077' && 'rustfmt' || '' }}
+      - name: Install the existing external book and Pandoc dependencies
+        if: github.repository_id == '1455220077' || hashFiles('paper.json') != ''
+        run: |
+          python -m pip install -r requirements.txt
+          echo "PANDOC=$(python -c 'import pypandoc; print(pypandoc.get_pandoc_path())')" >> "$GITHUB_ENV"
+      - name: Check and test the native layer in its source repository
+        if: github.repository_id == '1455220077'
+        run: |
+          cargo fmt --manifest-path docs/layer-mathesis/native/Cargo.toml --all --check
+          if [ -f paper.json ]; then export MATHESIS_TEST_PAPER="$PWD"; fi
+          cargo test --locked --manifest-path docs/layer-mathesis/native/Cargo.toml --jobs 1
+      - name: Build the installed layout checker
+        if: github.repository_id != '1455220077'
+        run: cargo build --locked --manifest-path docs/layer-mathesis/native/Cargo.toml --jobs 1
+      - name: Select the built native layer
+        run: |
+          echo "MATHESIS_LAYER_BIN=$CARGO_TARGET_DIR/debug/mathesis-layer" >> "$GITHUB_ENV"
+          echo 'MATHESIS_LAYER_NO_BUILD=1' >> "$GITHUB_ENV"
+      - name: Check four-zone layout, paper record and bilingual book mapping
+        run: |
+          if [ -f paper.json ]; then
+            bash docs/layer-mathesis/mathesis check
+            ./tbook check
+          else
+            bash docs/layer-mathesis/mathesis check --layout-only
+          fi
+      - name: Verify the Mathesis source release inventory
+        if: github.repository_id == '1455220077'
+        run: ./tbook template manifest --layer mathesis --check

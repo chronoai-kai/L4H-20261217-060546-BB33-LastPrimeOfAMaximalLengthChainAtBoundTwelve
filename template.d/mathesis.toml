@@ -1,0 +1,17 @@
+# Independent Mathesis layer. Upstream template.toml stays upstream-owned.
+[template]
+name = "mathesis"
+repo = "the-omega-institute/mathesis-paper-template"
+version = "0.8.12"
+tag_prefix = "mathesis-"
+[managed]
+draft_pr_workflows = [".github/workflows/layer-mathesis-check.yml"]
+paths = [
+  "docs/layer-mathesis/",
+  "skills/layer-mathesis-paper-book/",
+  "skills/layer-mathesis-paper-media/",
+  "skills/layer-mathesis-paper-sync/",
+  ".github/workflows/layer-mathesis-check.yml",
+  ".github/workflows/layer-mathesis-kernel-acceptance.yml",
+  ".github/workflows/layer-mathesis-zenodo.yml",
+]

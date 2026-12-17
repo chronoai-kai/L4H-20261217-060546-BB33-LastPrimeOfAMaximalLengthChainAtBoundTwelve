@@ -1,0 +1,36 @@
+name: Generate Lean4Human manuscript
+on:
+  push:
+    branches: [main]
+    paths: [problem.json]
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    name: Generate and register manuscript
+    if: >-
+      !github.event.repository.fork && !github.event.forced && !github.event.deleted &&
+      github.event.sender.type == 'Bot' && github.actor == github.event.sender.login &&
+      ((github.repository_owner == 'lean4human' &&
+        github.event.sender.id == 363727369 && github.actor == 'lean4human[bot]') ||
+       (github.repository_owner == 'lean4human-staging' &&
+        github.event.sender.id == 366727284 && github.actor == 'lean4human-staging[bot]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.before }}
+          sparse-checkout: |
+            .github/problem-input.cjs
+            .github/problem-input.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Generate manuscript and registry
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+        with:
+          script: await require('./.github/problem-input.cjs')(github, context)

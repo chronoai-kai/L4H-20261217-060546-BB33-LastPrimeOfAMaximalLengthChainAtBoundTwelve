@@ -1,0 +1,53 @@
+{
+  "schema": "mathesis.paper-harness-assets.v1",
+  "core": {
+    "repository": "the-omega-institute/mathesis",
+    "revision": "7f5206515b35c1a57609f388aa4e51fbe54191d6",
+    "source_archive": "https://codeload.github.com/the-omega-institute/mathesis/tar.gz/7f5206515b35c1a57609f388aa4e51fbe54191d6",
+    "source_archive_sha256": "517a95be52a474bf3aed0df6e93acde04c2759e00f4b7d51f1c519d121ac5062",
+    "rust_toolchain": "1.95.0"
+  },
+  "engineering_reference": {
+    "repository": "chrono-harness/chrono-harness-template",
+    "version": "v0.1.14",
+    "revision": "63875355d190ad0095bec1e3e547bf6f1e10de61"
+  },
+  "adapter": {
+    "repository": "chrono-harness/chrono-harness-copier",
+    "version": "v0.1.73",
+    "revision": "0b5037f2cf8ee42df59c5b2ea3994b7a18ebfaac"
+  },
+  "files": {
+    "demo/.gitignore": "f3227b2b740a2dcb3f41e9c5995aa85fef0ddc3b31252ea1ee82c17d4d6c455c",
+    "demo/Solution.lean": "95bf57e390d66d7bb6d882f5df7a7c48ba3aa19d7a4f83ccc5d2b98b3485fed6",
+    "demo/Solution.lean.in": "fb1e9418c4734c06012090760d911a017efe28970a753f7609b2ecad38fabd3a",
+    "demo/Source.md": "125c0b2d326f410f28c8c60c0d0277a62da7cc4eec4342aa3b903ab71ef130d4",
+    "demo/TamperedTarget.lean": "cc0d882abf3d5642a4c7d4e2baa48be35a0fc1d133b49d1747e3d01c9265498e",
+    "demo/Target.lean": "970d07308bcf650ed78dd8d81d80f4fd98ccd7101fcfb7217378c2a0c398aadd",
+    "demo/WrongSolution.lean": "4673f37059edd778f2d6ac7a93288cf20b4c333af74bccde551914f7f1a3a676",
+    "demo/lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed",
+    "demo/lakefile.toml": "8a38a2b7a0e47c7770b014ef92fac9f1e85794c4d3ab7bdf47d64d757bfdf53c",
+    "demo/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "engineering/.chrono-harness/install-tools.sh": "715c8fd14b5b451c896181d1fac609ec7decfc32a2344b780a9fb3660e294a60",
+    "engineering/.chrono-harness/template-answers.yml": "4bb80b47cd1e5692fb908a000401d751d9ab49b92f00a0a9128dcdaa78c08b71",
+    "engineering/.config/mise/conf.d/.gitignore": "9fe8240316c14929a10375b0cea122ac59954786819ef27dc3ebb98e5c6f979b",
+    "engineering/.config/mise/conf.d/chrono-harness.toml": "43b57e9fda8b7a3a828c488dbfca1213a0b7ff58ef865eef05aaa3e8942f8877",
+    "engineering/.config/mise/conf.d/selected-chrono-harness.toml": "6e95dd135c898527448fba27bee09ae18b2766be09facacedaa3af78039c4d57",
+    "engineering/.gitignore": "20c491d28562b599f390d9c38c7ed0764e80609ef391e3b4e1cd5c6006a369c3",
+    "engineering/paper-layout.json": "4f90784cdca03574d3725d3f063ba2a91171c797f032125d921d0dd9fac8dd4c",
+    "guides/PROOF_SUBMISSION.md": "71467582762e1e38664ce62f07604ad8daee260bfc13ee4d90762a32567baade",
+    "guides/PROPOSITION.md": "2623c4020d1a73ff67f167aa7faa519804ecfe6a31db0834673bc4ae67ea3711",
+    "guides/README.md": "15ff1a123e6653e7bfd95ec0a206fdaf80130a3d558b2898b1accedc3637fe05",
+    "profiles/mathlib/lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed",
+    "profiles/mathlib/lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+    "profiles/mathlib/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "profiles/trureturing/lake-manifest.json": "31d9fe1308b6e99c7308078206dd497edc0cfa29f34bc504e13d0c973f24099e",
+    "profiles/trureturing/lakefile.toml": "dd119185c57ba8f2725a22fc24881014327d24730dc5e3c53530730eba353757",
+    "profiles/trureturing/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "profiles/trureturing/library-module.txt": "01b02309168af94a0ccfa2bea29063b6329d7b1dacdd569c1b008d3695e0857a",
+    "profiles/trureturing/mathesis-libraries.json": "2e548199f33747004a68343b460c9addba8db6cbdb6fff9ca8def09ef9032302",
+    "stages.json": "e5d51405828d53b4ca3ed20159ba710a5194b76ebdb3dbf849605f6cfbfdc2dc",
+    "workflows/paper-proof.yml": "35e9765ae271d505c5d466afa0d69a52420ae70d3245cdb47821c963682d3a78",
+    "workflows/paper-publish.yml": "c801bcef92e1cafa53798ce626ddb8a66734874585c7a3330327015a8eaab1fc"
+  }
+}

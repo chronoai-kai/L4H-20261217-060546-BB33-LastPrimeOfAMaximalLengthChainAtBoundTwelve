@@ -1,0 +1,25 @@
+# Resolve and verify the selected tools before task execution installs anything.
+[settings.task]
+run_auto_install = false
+
+[tools."http:chrono-harness"]
+version = "0.1.40"
+bin = "chrono-harness"
+
+[tools."http:chrono-harness".platforms]
+linux-x64 = { url = "https://github.com/chrono-harness/chrono-harness-runner/releases/download/v0.1.40/chrono-harness-linux-x86_64", checksum = "sha256:5d5655b36df0c9806f48093579d817a78fa4076491844511c02365c4963eafd6" }
+macos-arm64 = { url = "https://github.com/chrono-harness/chrono-harness-runner/releases/download/v0.1.40/chrono-harness-macos-aarch64", checksum = "sha256:d82254972a636b51ec11facb85a84bda2ca9da09434f1f987ee8321b49ff5f11" }
+
+
+
+
+
+
+
+[tasks.harness-setup]
+description = "Install this repository's selected tools"
+
+
+run = "sh .chrono-harness/install-tools.sh"
+
+
