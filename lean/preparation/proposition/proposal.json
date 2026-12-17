@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(12)",
+      "id": "bound",
+      "lean_fragment": "chain181437 12 xs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1280522207",
+      "id": "endpoint",
+      "lean_fragment": "xs.getLast? = some 1280522207",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sequence corresponding to a(12)",
+      "id": "longest",
+      "lean_fragment": "ys.length ≤ xs.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2964603,2964603",
+      "id": "length",
+      "lean_fragment": "xs.length = 2964603",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-30b9649b77616111047f031801d387d2f10e786c",
+  "reading": {
+    "en": {
+      "contribution": "Verify the reported endpoint on a witness of optimal length.",
+      "credit": "Esteban Crespi de Valldaura, OEIS A181437, revision thirty five. The starting primes and the bound on successive gap changes follow the entry and its search rule.",
+      "motivation": "The maximum length alone does not specify the final prime of an attaining list.",
+      "statement": "Prove that for $b=12$ there is a longest admissible list of length $2964603$ whose last term is $1280522207$.",
+      "title": "Last prime of a longest chain at bound twelve"
+    },
+    "zh": {
+      "contribution": "核验所报末项确实能在一条达到最大长度的序列中出现。",
+      "credit": "Esteban Crespi de Valldaura 所撰的整数数列在线百科全书 A181437 第三十五版。起始素数和相邻间距变化的限制取自条目及其搜索规则。",
+      "motivation": "只知道最大长度无法确定一条达到该长度的序列的末项。",
+      "statement": "证明在 $b=12$ 时存在一条最长合法序列，长度为 $2964603$，末项为 $1280522207$。",
+      "title": "差分界为十二时一条最长素数列的末项"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-060546-BB33-LastPrimeOfAMaximalLengthChainAtBoundTwelve",
+  "review_scope": {
+    "boundary_cases": "The list is nonempty by its first pair. The endpoint is required for one optimum. No uniqueness of that endpoint is assumed.",
+    "correspondence": {
+      "conclusion": "Prove that for $b=12$ there is a longest admissible list of length $2964603$ whose last term is $1280522207$.",
+      "correspondence": "The twelfth term in the table gives the length. Strict increase makes the last prime the largest in this list. The universal comparison proves maximal length rather than maximal numerical endpoint.",
+      "definitions": "The two sum comparisons bound both signs of the second difference without truncated subtraction. Only consecutive positions in the selected list are tested. A list attaining a length supplies its witness.",
+      "hypotheses": "For a positive integer $b$, call a finite list $p_0,\\ldots,p_{t-1}$ admissible if it consists of strictly increasing primes, begins with $2,3$ and satisfies $|p_{i+2}+p_i-2p_{i+1}|\\le b$ for every $0\\le i<t-2$. Primes may be skipped. Length counts both starting terms.",
+      "reviewer": "site-review-hHjhxL_zGcz-Y-5fY4CCWgDuu6YWorNFAX1iK6usSss",
+      "scope": "Largest prime at bound twelve, line 5, with length from line 2",
+      "source_statement": "Prove that for $b=12$ there is a longest admissible list of length $2964603$ whose last term is $1280522207$."
+    },
+    "dependencies": "Primality, finite lists and natural number inequalities. Each list access by index has a strict length guard.",
+    "domains": "Finite lists of natural primes with a fixed pair of initial values. Indices and the gap change bound are natural numbers.",
+    "nonvacuity": "The two starting primes form a legal list for every positive bound. The list of two, three, five and seven also works for every such bound.",
+    "preparer": "site-publication-30b9649b77616111047f031801d387d2f10e786c",
+    "reviewer": "site-review-hHjhxL_zGcz-Y-5fY4CCWgDuu6YWorNFAX1iK6usSss",
+    "source_sha256": "f9c28d612f5814098d11d44e0f7ecf432f767bf935acfdab651bfc490cd8dbcb",
+    "target_digest": "45cdd573bc02b37dc8da4bd5b3ce3ff9b14bd9ec140c613bfc153e92adaaba15"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Esteban Crespi de Valldaura"
+    ],
+    "locator": "Largest prime at bound twelve, line 5, with length from line 2",
+    "path": "README.md",
+    "prior_credit": "Esteban Crespi de Valldaura, OEIS A181437, revision thirty five. The starting primes and the bound on successive gap changes follow the entry and its search rule.",
+    "revision": "30b9649b77616111047f031801d387d2f10e786c",
+    "sha256": "f9c28d612f5814098d11d44e0f7ecf432f767bf935acfdab651bfc490cd8dbcb"
+  },
+  "source_digest": "f9c28d612f5814098d11d44e0f7ecf432f767bf935acfdab651bfc490cd8dbcb",
+  "sources": {
+    "README.md": {
+      "sha256": "f9c28d612f5814098d11d44e0f7ecf432f767bf935acfdab651bfc490cd8dbcb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Data.List.Basic\n\ndef chain181437 (b : ℕ) (xs : List ℕ) : Prop :=\n  (∃ tail, xs = 2 :: 3 :: tail) ∧\n  (∀ p ∈ xs, Nat.Prime p) ∧\n  (∀ i : ℕ, i+1 < xs.length → xs.getD i 0 < xs.getD (i+1) 0) ∧\n  ∀ i : ℕ, i+2 < xs.length →\n    xs.getD (i+2) 0 + xs.getD i 0 ≤ 2 * xs.getD (i+1) 0 + b ∧\n    2 * xs.getD (i+1) 0 ≤ xs.getD (i+2) 0 + xs.getD i 0 + b\n\ndef length181437 (b t : ℕ) : Prop :=\n  ∃ xs, chain181437 b xs ∧ xs.length = t\n\ndef wishpool_target_prop : Prop :=\n  ∃ xs, chain181437 12 xs ∧ xs.length = 2964603 ∧\n    xs.getLast? = some 1280522207 ∧ ∀ ys, chain181437 12 ys → ys.length ≤ xs.length\n",
+    "state": "preparing",
+    "target_digest": "45cdd573bc02b37dc8da4bd5b3ce3ff9b14bd9ec140c613bfc153e92adaaba15"
+  },
+  "target_id": "proposition"
+}

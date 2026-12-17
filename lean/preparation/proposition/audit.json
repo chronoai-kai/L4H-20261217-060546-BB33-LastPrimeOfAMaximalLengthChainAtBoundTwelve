@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The specified length exceeds two so the last element must exist.",
+      "clause": "bound",
+      "conclusion": "The witness uses the fixed difference allowance twelve throughout. The table gives no prescribed last entry for its longest witness.",
+      "definitions": "The witness uses the fixed difference allowance twelve throughout.",
+      "dependencies": "Natural primality and finite list operations suffice to state the clause. All indexed accesses are within the length guards.",
+      "hypotheses": "All selected entries must be prime and strictly increasing from two and three. Both gap change inequalities apply to every triple.",
+      "nonvacuity": "Two and three form an admissible pair at every allowed bound. Appending five and seven changes the gaps by one and zero.",
+      "quantifiers": "One witness at twelve is compared to every legal competitor at twelve.",
+      "scope_and_credit": "Revision thirty five of the cited sequence supplies this claim at Largest prime at bound twelve, line 5, with length from line 2. The recursive rule confirms both signs of the difference bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The specified length exceeds two so the last element must exist.",
+      "clause": "endpoint",
+      "conclusion": "The optional last entry holds exactly the reported prime 1280522207. The table gives no prescribed last entry for its longest witness.",
+      "definitions": "The optional last entry holds exactly the reported prime 1280522207.",
+      "dependencies": "Natural primality and finite list operations suffice to state the clause. All indexed accesses are within the length guards.",
+      "hypotheses": "All selected entries must be prime and strictly increasing from two and three. Both gap change inequalities apply to every triple.",
+      "nonvacuity": "Two and three form an admissible pair at every allowed bound. Appending five and seven changes the gaps by one and zero.",
+      "quantifiers": "One witness at twelve is compared to every legal competitor at twelve.",
+      "scope_and_credit": "Revision thirty five of the cited sequence supplies this claim at Largest prime at bound twelve, line 5, with length from line 2. The recursive rule confirms both signs of the difference bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The specified length exceeds two so the last element must exist.",
+      "clause": "longest",
+      "conclusion": "The comparison includes every competitor even when its final prime differs. The table gives no prescribed last entry for its longest witness.",
+      "definitions": "The comparison includes every competitor even when its final prime differs.",
+      "dependencies": "Natural primality and finite list operations suffice to state the clause. All indexed accesses are within the length guards.",
+      "hypotheses": "All selected entries must be prime and strictly increasing from two and three. Both gap change inequalities apply to every triple.",
+      "nonvacuity": "Two and three form an admissible pair at every allowed bound. Appending five and seven changes the gaps by one and zero.",
+      "quantifiers": "One witness at twelve is compared to every legal competitor at twelve.",
+      "scope_and_credit": "Revision thirty five of the cited sequence supplies this claim at Largest prime at bound twelve, line 5, with length from line 2. The recursive rule confirms both signs of the difference bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The specified length exceeds two so the last element must exist.",
+      "clause": "length",
+      "conclusion": "Ordinary list length counts both starting primes and every later selection. The table gives no prescribed last entry for its longest witness.",
+      "definitions": "Ordinary list length counts both starting primes and every later selection.",
+      "dependencies": "Natural primality and finite list operations suffice to state the clause. All indexed accesses are within the length guards.",
+      "hypotheses": "All selected entries must be prime and strictly increasing from two and three. Both gap change inequalities apply to every triple.",
+      "nonvacuity": "Two and three form an admissible pair at every allowed bound. Appending five and seven changes the gaps by one and zero.",
+      "quantifiers": "One witness at twelve is compared to every legal competitor at twelve.",
+      "scope_and_credit": "Revision thirty five of the cited sequence supplies this claim at Largest prime at bound twelve, line 5, with length from line 2. The recursive rule confirms both signs of the difference bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "53526f6dd49696ea743f58908ffa871ab7b9bc7dfa3bfad7b110370cc3ff9197",
+  "repository": "lean4human/L4H-20261217-060546-BB33-LastPrimeOfAMaximalLengthChainAtBoundTwelve",
+  "reviewer_operation": "site-review-hHjhxL_zGcz-Y-5fY4CCWgDuu6YWorNFAX1iK6usSss",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Lines two and five give the length and endpoint. Increasing order puts the largest prime last. The target asks for one such optimal witness. I checked the endpoint by trial division, which alone does not establish existence. The chain predicate guards each access and permits skipping primes. Both signs are enforced. The bilingual statements, source and titles agree with the checked manuscript.",
+  "source_digest": "f9c28d612f5814098d11d44e0f7ecf432f767bf935acfdab651bfc490cd8dbcb",
+  "target_id": "proposition"
+}
