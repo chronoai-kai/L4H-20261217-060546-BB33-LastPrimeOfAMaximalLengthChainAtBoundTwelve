@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-060546-BB33-LastPrimeOfAMaximalLengthChainAtBoundTwelve",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "45cdd573bc02b37dc8da4bd5b3ce3ff9b14bd9ec140c613bfc153e92adaaba15",
+      "source": {
+        "revision": "30b9649b77616111047f031801d387d2f10e786c",
+        "path": "README.md",
+        "sha256": "f9c28d612f5814098d11d44e0f7ecf432f767bf935acfdab651bfc490cd8dbcb",
+        "authors": [
+          "Esteban Crespi de Valldaura"
+        ],
+        "locator": "Largest prime at bound twelve, line 5, with length from line 2",
+        "prior_credit": "Esteban Crespi de Valldaura, OEIS A181437, revision thirty five. The starting primes and the bound on successive gap changes follow the entry and its search rule."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that for $b=12$ there is a longest admissible list of length $2964603$ whose last term is $1280522207$.",
+          "title": "Last prime of a longest chain at bound twelve",
+          "value": "Verify the reported endpoint on a witness of optimal length."
+        },
+        "zh": {
+          "statement": "证明在 $b=12$ 时存在一条最长合法序列，长度为 $2964603$，末项为 $1280522207$。",
+          "title": "差分界为十二时一条最长素数列的末项",
+          "value": "核验所报末项确实能在一条达到最大长度的序列中出现。"
+        }
+      }
+    }
+  }
 }
