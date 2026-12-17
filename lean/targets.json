@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "45cdd573bc02b37dc8da4bd5b3ce3ff9b14bd9ec140c613bfc153e92adaaba15",
-      "source": {
-        "revision": "30b9649b77616111047f031801d387d2f10e786c",
-        "path": "README.md",
-        "sha256": "f9c28d612f5814098d11d44e0f7ecf432f767bf935acfdab651bfc490cd8dbcb",
-        "authors": [
-          "Esteban Crespi de Valldaura"
-        ],
-        "locator": "Largest prime at bound twelve, line 5, with length from line 2",
-        "prior_credit": "Esteban Crespi de Valldaura, OEIS A181437, revision thirty five. The starting primes and the bound on successive gap changes follow the entry and its search rule."
-      },
       "reading": {
         "en": {
           "statement": "Prove that for $b=12$ there is a longest admissible list of length $2964603$ whose last term is $1280522207$.",
@@ -35,7 +23,43 @@
           "title": "差分界为十二时一条最长素数列的末项",
           "value": "核验所报末项确实能在一条达到最大长度的序列中出现。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The list is nonempty by its first pair. The endpoint is required for one optimum. No uniqueness of that endpoint is assumed.",
+        "correspondence": {
+          "conclusion": "Prove that for $b=12$ there is a longest admissible list of length $2964603$ whose last term is $1280522207$.",
+          "correspondence": "The twelfth term in the table gives the length. Strict increase makes the last prime the largest in this list. The universal comparison proves maximal length rather than maximal numerical endpoint.",
+          "definitions": "The two sum comparisons bound both signs of the second difference without truncated subtraction. Only consecutive positions in the selected list are tested. A list attaining a length supplies its witness.",
+          "hypotheses": "For a positive integer $b$, call a finite list $p_0,\\ldots,p_{t-1}$ admissible if it consists of strictly increasing primes, begins with $2,3$ and satisfies $|p_{i+2}+p_i-2p_{i+1}|\\le b$ for every $0\\le i<t-2$. Primes may be skipped. Length counts both starting terms.",
+          "reviewer": "site-review-hHjhxL_zGcz-Y-5fY4CCWgDuu6YWorNFAX1iK6usSss",
+          "scope": "Largest prime at bound twelve, line 5, with length from line 2",
+          "source_statement": "Prove that for $b=12$ there is a longest admissible list of length $2964603$ whose last term is $1280522207$."
+        },
+        "dependencies": "Primality, finite lists and natural number inequalities. Each list access by index has a strict length guard.",
+        "domains": "Finite lists of natural primes with a fixed pair of initial values. Indices and the gap change bound are natural numbers.",
+        "evidence": {
+          "audit_sha256": "6ec7bd6925f51a1589d76a3b7a0765a7acf047ec6667106de4e06d12eaecb7d4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "53526f6dd49696ea743f58908ffa871ab7b9bc7dfa3bfad7b110370cc3ff9197"
+        },
+        "nonvacuity": "The two starting primes form a legal list for every positive bound. The list of two, three, five and seven also works for every such bound.",
+        "preparer": "site-publication-30b9649b77616111047f031801d387d2f10e786c",
+        "reviewer": "site-review-hHjhxL_zGcz-Y-5fY4CCWgDuu6YWorNFAX1iK6usSss",
+        "source_sha256": "f9c28d612f5814098d11d44e0f7ecf432f767bf935acfdab651bfc490cd8dbcb",
+        "target_digest": "45cdd573bc02b37dc8da4bd5b3ce3ff9b14bd9ec140c613bfc153e92adaaba15"
+      },
+      "source": {
+        "authors": [
+          "Esteban Crespi de Valldaura"
+        ],
+        "locator": "Largest prime at bound twelve, line 5, with length from line 2",
+        "path": "README.md",
+        "prior_credit": "Esteban Crespi de Valldaura, OEIS A181437, revision thirty five. The starting primes and the bound on successive gap changes follow the entry and its search rule.",
+        "revision": "30b9649b77616111047f031801d387d2f10e786c",
+        "sha256": "f9c28d612f5814098d11d44e0f7ecf432f767bf935acfdab651bfc490cd8dbcb"
+      },
+      "state": "ready",
+      "target_digest": "45cdd573bc02b37dc8da4bd5b3ce3ff9b14bd9ec140c613bfc153e92adaaba15"
     }
   }
 }
